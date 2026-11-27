@@ -20,7 +20,7 @@
   inset: 0;
   opacity: 0.08;
   pointer-events: none;
-  background: url("../assets/velvet-moss-texture.png") center / 700px;
+  background: url("../assets/textures/velvet-moss-texture.png") center / 700px;
   mix-blend-mode: soft-light;
 }
 

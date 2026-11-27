@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { artwork } from "../data/content";
 import { Icon } from "./Icon";
-import "./contact.css";
+import "./Contact.css";
 
 export function Contact() {
   const [submitted, setSubmitted] = useState(false);

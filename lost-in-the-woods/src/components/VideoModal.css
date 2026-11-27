@@ -1,0 +1,61 @@
+.video-modal {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  background: rgba(4, 9, 6, 0.95);
+  backdrop-filter: blur(15px);
+  display: grid;
+  place-items: center;
+  padding: 5vw;
+  animation: fade 0.25s;
+}
+
+.video-modal-frame {
+  width: min(1180px, 100%);
+  aspect-ratio: 16 / 9;
+  max-height: 84vh;
+  border: 1px solid rgba(182, 201, 154, 0.2);
+  box-shadow: 0 20px 80px #000;
+  background: #050a07;
+}
+
+.video-modal-frame video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.video-modal-close {
+  position: absolute;
+  right: 2rem;
+  top: 2rem;
+  background: none;
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  color: white;
+  width: 44px;
+  height: 44px;
+  display: grid;
+  place-items: center;
+  transition: 0.3s;
+}
+
+.video-modal-close:hover {
+  border-color: #b6c99a;
+  color: #b6c99a;
+}
+
+.video-modal-close svg {
+  width: 1.1rem;
+}
+
+@media (max-width: 640px) {
+  .video-modal {
+    padding: 1rem;
+  }
+
+  .video-modal-close {
+    right: 1rem;
+    top: 1rem;
+  }
+}

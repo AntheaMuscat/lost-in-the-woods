@@ -2,6 +2,7 @@ import {Navigation} from "./components/Navigation";
 import {Hero} from "./components/Hero";
 import {Story} from "./components/Story";
 import { Features } from "./components/Features";
+import { Gameplay } from "./components/Gameplay";
 import {World} from "./components/World";
 import {Gallery} from "./components/Gallery";
 import {Contact} from "./components/Contact";
@@ -17,6 +18,7 @@ function App() {
       <Hero />
       <Story />
       <Features />
+      <Gameplay />
       <World />
       <Gallery />
       <Contact />

@@ -7,6 +7,9 @@ import {
   ArrowRight,
   Play,
   Volume2,
+  VolumeX,
+  Pause,
+  Maximize2,
 } from "lucide-react";
 
 import "./Icon.css";
@@ -20,6 +23,9 @@ const icons = {
   arrow: ArrowRight,
   play: Play,
   sound: Volume2,
+  mute: VolumeX,
+  pause: Pause,
+  fullscreen: Maximize2,
 };
 
 export type IconName = keyof typeof icons;

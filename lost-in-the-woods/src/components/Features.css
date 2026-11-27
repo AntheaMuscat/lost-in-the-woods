@@ -10,7 +10,7 @@
   z-index: -1;
   background:
     linear-gradient(rgba(16, 27, 22, 0.94), rgba(16, 27, 22, 0.94)),
-    url("../assets/ancient-glyph-pattern.png") center / 760px auto;
+    url("../assets/textures/ancient-glyph-pattern.png") center / 760px auto;
 }
 
 .feature-list {

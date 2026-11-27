@@ -10,7 +10,7 @@
   z-index: -1;
   background:
     linear-gradient(rgba(16, 27, 22, 0.965), rgba(16, 27, 22, 0.965)),
-    url("../assets/forest-floor-texture.png") center / 620px;
+    url("../assets/textures/forest-floor-texture.png") center / 620px;
 }
 
 .section-head.horizontal {

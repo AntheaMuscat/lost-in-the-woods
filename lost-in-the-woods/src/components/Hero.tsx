@@ -1,11 +1,13 @@
 import { useState } from "react";
-import { artwork } from "../data/content";
+import { artwork, videos } from "../data/content";
 import { scrollToSection } from "../lib/navigation";
 import { Icon } from "./Icon";
+import { VideoModal } from "./VideoModal";
 import "./Hero.css";
 
 export function Hero() {
   const [soundOn, setSoundOn] = useState(false);
+  const [trailerOpen, setTrailerOpen] = useState(false);
 
   return (
     <section id="home" className="hero">
@@ -38,11 +40,11 @@ export function Hero() {
           <button className="primary" onClick={() => scrollToSection("world")}>
             Explore the unknown <Icon name="arrow" />
           </button>
-          <button className="text-btn" onClick={() => scrollToSection("story")}>
+          <button className="text-btn" onClick={() => setTrailerOpen(true)}>
             <span>
               <Icon name="play" />
             </span>
-            Discover the story
+            Watch the trailer
           </button>
         </div>
       </div>
@@ -51,8 +53,16 @@ export function Hero() {
         <i />
       </button>
       <div className="chapter-mark">
-        01 <span /> 06
+        01 <span /> 07
       </div>
+      {trailerOpen && (
+        <VideoModal
+          src={videos.trailer}
+          poster={videos.trailerPoster}
+          title="Lost in the Woods trailer"
+          onClose={() => setTrailerOpen(false)}
+        />
+      )}
     </section>
   );
 }

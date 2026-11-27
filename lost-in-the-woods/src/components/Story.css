@@ -11,7 +11,7 @@
   position: absolute;
   inset: 3rem 45% 3rem 0;
   z-index: -1;
-  background: url("../assets/aged-map-paper.png") center / cover;
+  background: url("../assets/textures/aged-map-paper.png") center / cover;
   opacity: 0.025;
   mix-blend-mode: screen;
 }
