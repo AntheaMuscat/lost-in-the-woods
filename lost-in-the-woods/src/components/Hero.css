@@ -7,9 +7,41 @@
    place-items: center;
 }
 
+/* Registered so the beam glides smoothly instead of jumping */
+@property --bx {
+   syntax: "<percentage>";
+   inherits: true;
+   initial-value: 50%;
+}
+
+@property --by {
+   syntax: "<percentage>";
+   inherits: true;
+   initial-value: 55%;
+}
+
+.hero {
+   cursor: crosshair;
+   transition: --bx 0.25s ease-out, --by 0.25s ease-out;
+}
+
+/* While the mouse is elsewhere (or on touch screens) the light wanders by itself */
+.hero:not(:hover) {
+   animation: wander 16s ease-in-out infinite alternate;
+}
+
+@keyframes wander {
+   0% { --bx: 25%; --by: 50%; }
+   35% { --bx: 72%; --by: 64%; }
+   70% { --bx: 42%; --by: 70%; }
+   100% { --bx: 76%; --by: 42%; }
+}
+
 .hero-image {
    position: absolute;
    inset: -5%;
+   /* Parallax: the forest shifts slightly away from the light */
+   translate: calc((50% - var(--bx)) * 0.012) calc((55% - var(--by)) * 0.012);
    background-position: center 50%;
    background-size: cover;
    animation: heroZoom 18s ease-out both;
@@ -47,6 +79,97 @@
    bottom: 25%;
    opacity: 0.23;
    animation: fog 27s linear infinite reverse;
+}
+
+/* Darkness with a flashlight beam cut out of it. */
+.hero-dark {
+   position: absolute;
+   inset: 0;
+   z-index: 1;
+   pointer-events: none;
+   background: radial-gradient(
+      circle at var(--bx) var(--by),
+      rgba(255, 240, 200, 0.09) 0,
+      rgba(5, 9, 7, 0) 170px,
+      rgba(5, 9, 7, 0.48) 330px,
+      rgba(5, 9, 7, 0.8) 600px
+   );
+   animation: fade 2.2s 0.3s both;
+}
+
+.fireflies {
+   position: absolute;
+   inset: 0;
+   z-index: 1;
+   pointer-events: none;
+}
+
+.fireflies i {
+   position: absolute;
+   width: 4px;
+   height: 4px;
+   border-radius: 50%;
+   background: #e2f5aa;
+   box-shadow: 0 0 8px 3px rgba(196, 230, 130, 0.45);
+   animation: firefly 12s ease-in-out infinite;
+}
+
+@keyframes firefly {
+   0%, 100% { transform: translate(0, 0); opacity: 0.15; }
+   25% { transform: translate(30px, -20px); opacity: 0.9; }
+   50% { transform: translate(-10px, -45px); opacity: 0.3; }
+   75% { transform: translate(-35px, -15px); opacity: 0.8; }
+}
+
+/* The Watcher: a pair of eyes fades in at one spot at a time,
+   and vanishes the moment the light (mouse) gets close. */
+.watcher-eyes {
+   position: absolute;
+   z-index: 1;
+   display: flex;
+   gap: 14px;
+   padding: 60px;
+   margin: -64px 0 0 -76px;
+   opacity: 0;
+   animation: watcherAppear 18s infinite;
+}
+
+.watcher-eyes:hover {
+   animation: none;
+}
+
+.watcher-eyes i {
+   width: 9px;
+   height: 4px;
+   border-radius: 50%;
+   background: #f4f1c8;
+   box-shadow:
+      0 0 6px 2px rgba(240, 236, 170, 0.85),
+      0 0 22px 6px rgba(182, 201, 154, 0.35);
+   animation: watcherBlink 4.5s infinite;
+}
+
+@keyframes watcherAppear {
+   0%, 8%, 30%, 100% { opacity: 0; }
+   14%, 26% { opacity: 0.9; }
+}
+
+@keyframes watcherBlink {
+   0%, 92%, 100% { transform: scaleY(1); }
+   95% { transform: scaleY(0.1); }
+}
+
+.hero-hint {
+   position: absolute;
+   z-index: 3;
+   bottom: 2.6rem;
+   right: 3rem;
+   margin: 0;
+   color: #7f8c82;
+   font-size: 0.52rem;
+   letter-spacing: 0.22em;
+   text-transform: uppercase;
+   animation: fade 1s 2.5s both;
 }
 
 .hero-content {
@@ -135,28 +258,6 @@
    width: 1rem;
 }
 
-.sound {
-   position: absolute;
-   z-index: 4;
-   top: 50%;
-   right: 2.5rem;
-   transform: rotate(90deg) translateX(50%);
-   transform-origin: right;
-   border: 0;
-   background: none;
-   color: #9ca89b;
-   display: flex;
-   gap: 0.8rem;
-   align-items: center;
-   text-transform: uppercase;
-   letter-spacing: 0.18em;
-   font-size: 0.54rem;
-}
-
-.sound.active {
-   color: #b6c99a;
-}
-
 .scroll-hint {
    position: absolute;
    z-index: 3;
@@ -230,9 +331,22 @@
       max-width: 300px;
    }
 
-   .sound,
-   .chapter-mark {
+   .chapter-mark,
+   .hero-hint {
       display: none;
+   }
+
+   .fireflies i:nth-child(n + 13) {
+      display: none;
+   }
+
+   .hero-dark {
+      background: radial-gradient(
+         circle at var(--bx) var(--by),
+         rgba(5, 9, 7, 0) 80px,
+         rgba(5, 9, 7, 0.45) 200px,
+         rgba(5, 9, 7, 0.75) 420px
+      );
    }
 
    .scroll-hint {
@@ -240,6 +354,22 @@
    }
 
    .scroll-hint span {
+      display: none;
+   }
+}
+
+@media (hover: none) {
+   .hero {
+      cursor: auto;
+   }
+
+   .hero-hint {
+      display: none;
+   }
+}
+
+@media (max-height: 820px) and (min-width: 641px) {
+   .scroll-hint {
       display: none;
    }
 }

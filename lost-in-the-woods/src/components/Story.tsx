@@ -1,11 +1,17 @@
+import { useRef } from "react";
 import { artwork } from "../data/content";
+import { useFootprints } from "../hooks/useFootprints";
 import { scrollToSection } from "../lib/navigation";
 import { Icon } from "./Icon";
 import "./Story.css";
 
 export function Story() {
+  const printsRef = useRef<HTMLDivElement>(null);
+  const leaveFootprint = useFootprints(printsRef);
+
   return (
-    <section id="story" className="story section">
+    <section id="story" className="story section" onPointerMove={leaveFootprint}>
+      <div className="footprints" ref={printsRef} aria-hidden="true" />
       <div className="story-image reveal">
         <img
           src={artwork.story}
@@ -25,16 +31,17 @@ export function Story() {
           HAS A <em>SECRET.</em>
         </h2>
         <p className="lead">
-          You wake up alone after a car accident. Your phone has no signal, your memories are
-          unclear, and the road you came from is gone.
+          Mara Ellis wakes up alone after a car accident. Her phone has no signal, her memories
+          are unclear, and the road she came from is gone.
         </p>
         <p>
-          The forest seems endless. Strange marks are carved into the trees. A distant radio repeats
-          your name. And every time the sun goes down, the paths shift.
+          The forest seems endless. Strange symbols glow in the bark. A crackling radio repeats her
+          name. Footprints appear behind her — her own, from nights she can't remember. And every
+          time the sun goes down, the paths shift.
         </p>
-        <blockquote>“The woods do not want you to leave. They want you to remember.”</blockquote>
-        <button className="line-link" onClick={() => scrollToSection("features")}>
-          Uncover what happened <Icon name="arrow" />
+        <blockquote>“The forest changes every night because you keep forgetting.”</blockquote>
+        <button className="line-link" onClick={() => scrollToSection("characters")}>
+          Meet who waits in the woods <Icon name="arrow" />
         </button>
       </div>
     </section>

@@ -1,5 +1,4 @@
-// This file is a custom React hook that locks th ebody scoll when param is true
-// It is used in the Modal component to prevent scrolling when the modal is open
+// Stops the page from scrolling while a menu or modal is open.
 
 import { useEffect } from "react";
 

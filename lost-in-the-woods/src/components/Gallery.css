@@ -29,6 +29,7 @@
 }
 
 .gallery-grid {
+  position: relative;
   display: grid;
   grid-template-columns: 1.35fr 0.8fr 0.8fr;
   grid-template-rows: 310px 310px;
@@ -162,4 +163,4 @@
   .gallery-plus {
     display: none;
   }
-}
+}

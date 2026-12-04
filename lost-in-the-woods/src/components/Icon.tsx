@@ -10,6 +10,7 @@ import {
   VolumeX,
   Pause,
   Maximize2,
+  Sun,
 } from "lucide-react";
 
 import "./Icon.css";
@@ -26,6 +27,7 @@ const icons = {
   mute: VolumeX,
   pause: Pause,
   fullscreen: Maximize2,
+  sun: Sun,
 };
 
 export type IconName = keyof typeof icons;

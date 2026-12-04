@@ -1,12 +1,10 @@
 import { useState } from "react";
 import { galleryItems } from "../data/content";
-import { useBodyScrollLock } from "../hooks/useBodyScrollLock";
-import { Lightbox } from "./Lighthouse";
+import { Modal } from "./Modal";
 import "./Gallery.css";
 
 export function Gallery() {
   const [activeImage, setActiveImage] = useState<string | null>(null);
-  useBodyScrollLock(Boolean(activeImage));
 
   return (
     <>
@@ -45,7 +43,11 @@ export function Gallery() {
         </div>
       </section>
 
-      {activeImage && <Lightbox image={activeImage} onClose={() => setActiveImage(null)} />}
+      {activeImage && (
+        <Modal label="Field recording" onClose={() => setActiveImage(null)}>
+          <img src={activeImage} alt="Expanded forest field recording" />
+        </Modal>
+      )}
     </>
   );
 }

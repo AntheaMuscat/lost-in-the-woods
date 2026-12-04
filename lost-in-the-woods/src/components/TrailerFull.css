@@ -1,0 +1,87 @@
+/* Full-screen official trailer, directly below the hero */
+
+.trailer-full {
+  position: relative;
+  height: 100svh;
+  min-height: 560px;
+  overflow: hidden;
+  background: #050a07;
+}
+
+.trailer-full-video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Blend into the sections above and below */
+.trailer-full-shade {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(180deg, #101b16, transparent 20%),
+    linear-gradient(0deg, #101b16, transparent 18%);
+}
+
+.trailer-full-label {
+  position: absolute;
+  top: clamp(5.5rem, 12vh, 7.5rem);
+  left: clamp(1.25rem, 4vw, 3.5rem);
+  margin: 0;
+}
+
+/* Bottom-left, clear of the trailer's centred captions */
+.trailer-full-sound {
+  position: absolute;
+  left: clamp(1.25rem, 4vw, 3.5rem);
+  bottom: clamp(2rem, 5vh, 3rem);
+  height: 42px;
+  padding: 0 1rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  border: 1px solid rgba(215, 215, 197, 0.35);
+  background: rgba(10, 19, 15, 0.45);
+  color: #d7d7c5;
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-size: 0.56rem;
+  transition: 0.3s;
+}
+
+.trailer-full-sound:hover,
+.trailer-full-sound.on {
+  border-color: #b6c99a;
+  background: #b6c99a;
+  color: #101b16;
+}
+
+.trailer-full-sound svg {
+  width: 1rem;
+}
+
+/* Portrait screens: show the whole 16:9 frame so the captions aren't cut off */
+@media (max-aspect-ratio: 1/1) {
+  .trailer-full {
+    height: auto;
+    min-height: 0;
+    padding: 7rem 0 5.5rem;
+  }
+
+  .trailer-full-video {
+    position: relative;
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .trailer-full-label {
+    top: 3.5rem;
+  }
+
+  .trailer-full-sound {
+    bottom: 1.6rem;
+  }
+}

@@ -145,3 +145,49 @@ blockquote {
     margin-top: 2rem;
   }
 }
+
+/* Footprints that follow the visitor (see hooks/useFootprints.ts) */
+.footprints {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.footprint {
+  position: absolute;
+  width: 13px;
+  height: 30px;
+  margin: -15px 0 0 -6.5px;
+  transform: rotate(var(--angle));
+  background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 13 30'><path fill='%23b6c99a' d='M6.8 0C10.6 0 12.6 3.4 12.4 8.2c-.2 4.3-1.4 7.6-2.4 9.4-.7 1.2-2.2 1.6-3.7 1.6C3.3 19.2.9 17.3.5 13.3.1 8.5 1.6 0 6.8 0Z'/><path fill='%23b6c99a' d='M2.4 21.6c1.2-.6 6.4-.7 8 0 1 .5 1.2 3.4.6 5.4-.5 1.9-2.2 3-4.6 3S2.3 28.8 1.8 26.9c-.4-1.8-.4-4.7.6-5.3Z'/></svg>")
+    center / contain no-repeat;
+  opacity: 0;
+  filter: drop-shadow(0 0 4px rgba(182, 201, 154, 0.35));
+  animation: footprint 3.2s ease-out forwards;
+}
+
+/* Step to either side of the walking line, like left and right feet */
+.footprint.left {
+  transform: rotate(var(--angle)) translateX(-9px);
+}
+
+.footprint.right {
+  transform: rotate(var(--angle)) translateX(9px) scaleX(-1);
+}
+
+@keyframes footprint {
+  0% {
+    opacity: 0;
+  }
+  8% {
+    opacity: 0.42;
+  }
+  60% {
+    opacity: 0.26;
+  }
+  100% {
+    opacity: 0;
+  }
+}

@@ -1,0 +1,85 @@
+.countdown {
+  margin: 2.6rem auto 0;
+}
+
+.countdown-head {
+  margin: 0 0 1.1rem;
+  color: #829174;
+  font-size: 0.58rem;
+  letter-spacing: 0.28em;
+  text-transform: uppercase;
+}
+
+.countdown-units {
+  display: flex;
+  justify-content: center;
+  gap: 0.75rem;
+}
+
+.countdown-unit {
+  position: relative;
+  min-width: 104px;
+  padding: 1.1rem 0.8rem 0.9rem;
+  border: 1px solid rgba(182, 201, 154, 0.22);
+  background: linear-gradient(180deg, rgba(35, 61, 45, 0.55), rgba(8, 16, 12, 0.65));
+  backdrop-filter: blur(6px);
+  display: grid;
+  gap: 0.45rem;
+}
+
+.countdown-unit::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 50%;
+  height: 1px;
+  background: rgba(5, 10, 7, 0.55);
+}
+
+.countdown-unit strong {
+  font: 400 clamp(1.8rem, 4vw, 2.6rem) / 1 "Cinzel", serif;
+  color: #e2e4d6;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 24px rgba(182, 201, 154, 0.35);
+}
+
+.countdown-unit strong.tick {
+  color: #b6c99a;
+  animation: countdownTick 1s ease-out;
+}
+
+.countdown-unit span {
+  color: #829174;
+  font-size: 0.52rem;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+}
+
+@keyframes countdownTick {
+  from {
+    opacity: 0.25;
+    transform: translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (max-width: 640px) {
+  .countdown-units {
+    gap: 0.4rem;
+  }
+
+  .countdown-unit {
+    min-width: 0;
+    flex: 1;
+    padding: 0.9rem 0.3rem 0.7rem;
+  }
+
+  .countdown-unit span {
+    font-size: 0.45rem;
+    letter-spacing: 0.14em;
+  }
+}

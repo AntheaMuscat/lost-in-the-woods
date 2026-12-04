@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { artwork } from "../data/content";
+import { Countdown } from "./Countdown";
 import { Icon } from "./Icon";
 import "./Contact.css";
 
@@ -25,11 +26,12 @@ export function Contact() {
           Wishlist Lost in the Woods and be the first to receive classified field notes, development
           updates and release news.
         </p>
+        <Countdown />
         {submitted ? (
           <div className="success">
             <span>✓</span>
             <div>
-              <strong>TRANSMISSION RECEIVED</strong>
+              <strong>YOUR ADVENTURE AWAITS</strong>
               <small>We’ll contact you when the forest calls.</small>
             </div>
           </div>

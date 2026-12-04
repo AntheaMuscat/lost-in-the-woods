@@ -13,7 +13,7 @@ import gameplayPoster from "../assets/video/gameplay-poster.jpg";
 import trailerPoster from "../assets/video/trailer-poster.jpg";
 import type { IconName } from "../components/Icon";
 
-export const navigationItems = ["Home", "Story", "Features", "Gameplay", "World", "Gallery", "Contact"];
+export const navigationItems = ["Home", "Trailer", "Story", "Characters", "Features", "World", "Gallery", "Contact"];
 
 export const artwork = {
   hero: heroBanner,
@@ -29,57 +29,6 @@ export const videos = {
   gameplay: gameplayVideo,
   gameplayPoster,
 } as const;
-
-export type Tape = {
-  id: string;
-  number: string;
-  title: string;
-  src: string;
-  poster: string;
-  duration: string;
-  stamp: string;
-  note: string;
-  hasHud?: boolean;
-  markers: Array<{ time: number; label: string }>;
-};
-
-export const tapes: Tape[] = [
-  {
-    id: "trailer",
-    number: "01",
-    title: "Official trailer",
-    src: trailerVideo,
-    poster: trailerPoster,
-    duration: "00:17",
-    stamp: "NOV 27 2026 · 21:04",
-    note: "Found in a backpack at the trailhead. Owner never located.",
-    markers: [
-      { time: 0, label: "The forest remembers" },
-      { time: 5, label: "Symbols in the bark" },
-      { time: 9, label: "The paths begin to move" },
-      { time: 12, label: "The heart of the forest" },
-      { time: 15, label: "Title card" },
-    ],
-  },
-  {
-    id: "gameplay",
-    number: "02",
-    title: "Gameplay footage",
-    src: gameplayVideo,
-    poster: gameplayPoster,
-    duration: "00:22",
-    stamp: "NIGHT 04 · TIME UNKNOWN",
-    note: "Recovered from a camera left on the cabin porch. Still recording.",
-    hasHud: true,
-    markers: [
-      { time: 0, label: "The cabin at night" },
-      { time: 7, label: "The stranger's key" },
-      { time: 10, label: "The forest spirit" },
-      { time: 14.5, label: "The silent lake" },
-      { time: 19.5, label: "Wishlist now" },
-    ],
-  },
-];
 
 export const features: Array<{
   number: string;
@@ -135,5 +84,48 @@ export const galleryItems = [
     src: strangerKey,
     title: "The offering",
     meta: "Day 09 — 04:11",
+  },
+] as const;
+
+export const characters = [
+  {
+    id: "explorer",
+    name: "Mara Ellis",
+    role: "The Explorer",
+    image: explorerSymbols,
+    position: "center 30%",
+    description:
+      "Nineteen. Driving home with her little brother after an argument. Then headlights, a swerve, cold water — and she wakes up alone among the trees.",
+    secret: "She doesn't remember the crash. The forest is counting on that.",
+  },
+  {
+    id: "stranger",
+    name: "The Stranger",
+    role: "Keeper of the key",
+    image: strangerKey,
+    position: "center 25%",
+    description:
+      "An old woman with a lantern who appears at the cabin door, offering a brass key and answers that only lead to more questions.",
+    secret: "“You already know the way, Mara. You just don't want to walk it.”",
+  },
+  {
+    id: "spirit",
+    name: "The Forest Spirit",
+    role: "Guide — or liar",
+    image: forestSpirit,
+    position: "center 45%",
+    description:
+      "A small glowing creature that lights the paths between the trees. It always knows where you're going. It doesn't always take you there.",
+    secret: "It is the part of you that wants to stay asleep, where nothing hurts.",
+  },
+  {
+    id: "watcher",
+    name: "The Watcher",
+    role: "Always just out of sight",
+    image: theWatcher,
+    position: "center 40%",
+    description:
+      "Tall. Antlered. Silent. It follows from a distance and is gone the moment your light finds it. Everyone in the village warns you to run.",
+    secret: "It isn't hunting you. It's guarding the one memory you can't face.",
   },
 ] as const;
