@@ -28,8 +28,8 @@ export function Hero() {
   const moveLight = (event: React.PointerEvent<HTMLElement>) => {
     if (event.pointerType === "touch") return;
     const rect = event.currentTarget.getBoundingClientRect();
-    event.currentTarget.style.setProperty("--bx", `${((event.clientX - rect.left) / rect.width) * 100}%`);
-    event.currentTarget.style.setProperty("--by", `${((event.clientY - rect.top) / rect.height) * 100}%`);
+    event.currentTarget.style.setProperty("--bx", `${((event.clientX - rect.left) / rect.width) * 100}%`); //horizontal position of the light beam
+    event.currentTarget.style.setProperty("--by", `${((event.clientY - rect.top) / rect.height) * 100}%`); //vertical position of the light beam
   };
 
   return (
